@@ -13,8 +13,15 @@
 		<spotbugs.exclude.filter.file>spotbugs-exclude.xml</spotbugs.exclude.filter.file>
 	</properties>
 
+	<repositories>
+		<!--ac-library-javaのjarファイルを追加するために定義-->
+		<repository>
+			<id>local-repo</id>
+			<url>file://${project.basedir}/repo</url>
+		</repository>
+	</repositories>
+
 	<dependencies>
-		<!-- 別途 https://github.com/ocha98/ac-library-java/archive/refs/tags/v2.0.0.tar.gz が必要 -->
 		<dependency>
 			<groupId>ac_library</groupId>
 			<artifactId>ac-library-java</artifactId>
