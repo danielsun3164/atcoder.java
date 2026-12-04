@@ -17,7 +17,7 @@
 		<!--ac-library-javaのjarファイルを追加するために定義-->
 		<repository>
 			<id>local-repo</id>
-			<url>file://${project.basedir}/repo</url>
+			<url>file://${project.basedir}/repo/</url>
 		</repository>
 	</repositories>
 
