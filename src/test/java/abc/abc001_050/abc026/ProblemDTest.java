@@ -14,8 +14,9 @@ import testbase.TestBase;
 
 class ProblemDTest extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-6d;
+	ProblemDTest() {
+		TOLERANCE = 1E-6d;
+	}
 
 	@Test
 	void case1() {
@@ -34,7 +35,7 @@ class ProblemDTest extends TestBase {
 		assertEquals(1, lines.length);
 		try (InputStream is = new ByteArrayInputStream(out.toByteArray()); Scanner scanner = new Scanner(is)) {
 			double t = scanner.nextDouble();
-			assertNumberIsAbout(100.d, a * t + b * Math.sin(c * t * Math.PI), TOLERANCE);
+			assertNumberIsAbout(100.d, a * t + b * Math.sin(c * t * Math.PI));
 		} catch (IOException e) {
 			e.printStackTrace();
 			fail(e);

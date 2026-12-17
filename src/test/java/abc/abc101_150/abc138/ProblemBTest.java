@@ -10,17 +10,18 @@ import testbase.TestBase;
 
 class ProblemBTest extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-5d;
+	ProblemBTest() {
+		TOLERANCE = 1E-5d;
+	}
 
 	@Test
 	void case1() {
-		checkResultIsAbout("2\n" + "10 30", 7.5d, TOLERANCE);
+		check("2\n" + "10 30", 7.5d);
 	}
 
 	@Test
 	void case2() {
-		checkResultIsAbout("3\n" + "200 200 200", 66.66666666666667d, TOLERANCE);
+		check("3\n" + "200 200 200", 66.66666666666667d);
 	}
 
 	@Test
@@ -30,6 +31,6 @@ class ProblemBTest extends TestBase {
 
 	@TestFactory
 	Collection<DynamicTest> external() {
-		return checkExternal("ABC138/B", TOLERANCE);
+		return checkExternal("ABC138/B");
 	}
 }

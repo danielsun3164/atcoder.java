@@ -10,25 +10,27 @@ import testbase.TestBase;
 
 class ProblemGTest extends TestBase {
 
-	private static final double TOLERANCE = 1E-5;
+	ProblemGTest() {
+		TOLERANCE = 1E-5;
+	}
 
 	@Test
 	void case1() {
-		checkResultIsAbout("5 2 4 10 4", 15.0d, TOLERANCE);
+		check("5 2 4 10 4", 15.0d);
 	}
 
 	@Test
 	void case2() {
-		checkResultIsAbout("10 6 6 1 2", 0.0d, TOLERANCE);
+		check("10 6 6 1 2", 0.0d);
 	}
 
 	@Test
 	void case3() {
-		checkResultIsAbout("1000000000 1000000000 1 1000000000 1000000000", 1000000000000000000.0d, TOLERANCE);
+		check("1000000000 1000000000 1 1000000000 1000000000", 1000000000000000000.0d);
 	}
 
 	@TestFactory
 	Collection<DynamicTest> external() {
-		return checkExternal("abc224/G", TOLERANCE);
+		return checkExternal("abc224/G");
 	}
 }

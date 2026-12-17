@@ -10,22 +10,22 @@ import testbase.TestBase;
 
 class ProblemBTest extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-5d;
+	ProblemBTest() {
+		TOLERANCE = 1E-5d;
+	}
 
 	@Test
 	void case1() {
-		checkResultIsAbout("2\n" + "10000 JPY\n" + "0.10000000 BTC", 48000.0d, TOLERANCE);
+		check("2\n" + "10000 JPY\n" + "0.10000000 BTC", 48000.0d);
 	}
 
 	@Test
 	void case2() {
-		checkResultIsAbout("3\n" + "100000000 JPY\n" + "100.00000000 BTC\n" + "0.00000001 BTC", 138000000.0038d,
-				TOLERANCE);
+		check("3\n" + "100000000 JPY\n" + "100.00000000 BTC\n" + "0.00000001 BTC", 138000000.0038d);
 	}
 
 	@TestFactory
 	Collection<DynamicTest> external() {
-		return checkExternal("ABC119/B", TOLERANCE);
+		return checkExternal("ABC119/B");
 	}
 }

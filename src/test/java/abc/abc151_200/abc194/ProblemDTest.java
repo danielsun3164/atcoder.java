@@ -10,8 +10,9 @@ import testbase.TestBase;
 
 class ProblemDTest extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-6d;
+	ProblemDTest() {
+		TOLERANCE = 1E-6d;
+	}
 
 	@Test
 	void case1() {
@@ -25,6 +26,6 @@ class ProblemDTest extends TestBase {
 
 	@TestFactory
 	Collection<DynamicTest> external() {
-		return checkExternal("ABC194/D", TOLERANCE);
+		return checkExternal("ABC194/D");
 	}
 }

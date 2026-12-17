@@ -15,8 +15,9 @@ import testbase.TestBase;
 
 class ProblemDTest extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-6d;
+	ProblemDTest() {
+		TOLERANCE = 1E-6d;
+	}
 
 	@Test
 	void case1() {
@@ -28,7 +29,7 @@ class ProblemDTest extends TestBase {
 		execute();
 		String[] lines = out.toString().split("\\R");
 		assertEquals(2, lines.length);
-		assertNumberIsAbout(average, lines[0], TOLERANCE);
+		assertNumberIsAbout(average, lines[0]);
 		assertEquals(n, lines[1]);
 	}
 

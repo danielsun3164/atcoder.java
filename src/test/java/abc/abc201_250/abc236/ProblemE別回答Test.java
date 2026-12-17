@@ -20,8 +20,9 @@ import testbase.TestBase;
 
 class ProblemE別回答Test extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-3d;
+	ProblemE別回答Test() {
+		TOLERANCE = 1E-3d;
+	}
 
 	@Test
 	void case1() {
@@ -41,7 +42,7 @@ class ProblemE別回答Test extends TestBase {
 		assertEquals(2, lines.length);
 		try (InputStream is = new ByteArrayInputStream(out.toByteArray()); Scanner scanner = new Scanner(is)) {
 			double average = scanner.nextDouble();
-			assertNumberIsAbout(expectedAverage, average, TOLERANCE);
+			assertNumberIsAbout(expectedAverage, average);
 			int median = scanner.nextInt();
 			assertEquals(expectedMedian, median);
 		} catch (IOException e) {

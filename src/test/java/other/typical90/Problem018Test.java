@@ -14,8 +14,9 @@ import testbase.TestBase;
 
 class Problem018Test extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-7d;
+	Problem018Test() {
+		TOLERANCE = 1E-7d;
+	}
 
 	@Test
 	void case1() {
@@ -40,7 +41,7 @@ class Problem018Test extends TestBase {
 		execute();
 		String[] lines = out.toString().split("\\R");
 		assertEquals(q, lines.length);
-		IntStream.range(0, q).forEach(i -> assertNumberIsAbout(expected[i], lines[i], TOLERANCE));
+		IntStream.range(0, q).forEach(i -> assertNumberIsAbout(expected[i], lines[i]));
 	}
 
 	@TestFactory

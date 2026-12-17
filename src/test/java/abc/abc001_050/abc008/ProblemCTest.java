@@ -6,9 +6,13 @@ import testbase.TestBase;
 
 class ProblemCTest extends TestBase {
 
+	ProblemCTest() {
+		TOLERANCE = 1E-6d;
+	}
+
 	@Test
 	void case1() {
-		checkResultIsAbout("3\n" + "2\n" + "4\n" + "8", 2.166666666667d, 0.000001d);
+		check("3\n" + "2\n" + "4\n" + "8", 2.166666666667d);
 	}
 
 	@Test

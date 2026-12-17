@@ -6,21 +6,22 @@ import testbase.TestBase;
 
 class ProblemDTest extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-9d;
+	ProblemDTest() {
+		TOLERANCE = 1E-9d;
+	}
 
 	@Test
 	void case1() {
-		checkResultIsAbout("3 2", 0.48148148148148148148d, TOLERANCE);
+		check("3 2", 0.48148148148148148148d);
 	}
 
 	@Test
 	void case2() {
-		checkResultIsAbout("3 1", 0.25925925925925925926d, TOLERANCE);
+		check("3 1", 0.25925925925925925926d);
 	}
 
 	@Test
 	void case3() {
-		checkResultIsAbout("765 573", 0.00147697396984624371d, TOLERANCE);
+		check("765 573", 0.00147697396984624371d);
 	}
 }

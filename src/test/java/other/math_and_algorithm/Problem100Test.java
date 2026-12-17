@@ -14,7 +14,9 @@ import testbase.TestBase;
 
 class Problem100Test extends TestBase {
 
-	private static final double TOLERANCE = 1E-7d;
+	Problem100Test() {
+		TOLERANCE = 1E-7d;
+	}
 
 	@Test
 	void case1() {
@@ -35,9 +37,9 @@ class Problem100Test extends TestBase {
 		try (InputStream is = new ByteArrayInputStream(out.toByteArray()); Scanner scanner = new Scanner(is)) {
 			IntStream.range(0, q).forEach(i -> {
 				double aa = scanner.nextDouble(), ab = scanner.nextDouble(), ac = scanner.nextDouble();
-				assertNumberIsAbout(a[i], aa, TOLERANCE);
-				assertNumberIsAbout(b[i], ab, TOLERANCE);
-				assertNumberIsAbout(c[i], ac, TOLERANCE);
+				assertNumberIsAbout(a[i], aa);
+				assertNumberIsAbout(b[i], ab);
+				assertNumberIsAbout(c[i], ac);
 			});
 		} catch (IOException e) {
 			fail(e);

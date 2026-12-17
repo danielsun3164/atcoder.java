@@ -6,6 +6,10 @@ import testbase.TestBase;
 
 class ProblemDTest extends TestBase {
 
+	ProblemDTest() {
+		TOLERANCE = 1E-9d;
+	}
+
 	@Test
 	void case1() {
 		check("2 10000000\n" + "10000000 10000000", 0.125d);
@@ -18,6 +22,6 @@ class ProblemDTest extends TestBase {
 
 	@Test
 	void case3() {
-		checkResultIsAbout("11 8562174\n" + "25686522 17124348", 0.018174648284912d, 0.000000001d);
+		check("11 8562174\n" + "25686522 17124348", 0.018174648284912d);
 	}
 }

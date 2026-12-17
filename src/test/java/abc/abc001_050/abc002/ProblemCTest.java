@@ -6,6 +6,10 @@ import testbase.TestBase;
 
 class ProblemCTest extends TestBase {
 
+	ProblemCTest() {
+		TOLERANCE = 1E-2d;
+	}
+
 	@Test
 	void case1() {
 		check("1 0 3 0 2 5", 5.0d);

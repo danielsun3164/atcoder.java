@@ -10,16 +10,17 @@ import testbase.TestBase;
 
 class ProblemB12Test extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-3d;
+	ProblemB12Test() {
+		TOLERANCE = 1E-3d;
+	}
 
 	@Test
 	void case1() {
-		checkResultIsAbout("2", 1.0d, TOLERANCE);
+		check("2", 1.0d);
 	}
 
 	@TestFactory
 	Collection<DynamicTest> external() {
-		return checkExternal("tessoku-book/B12", TOLERANCE);
+		return checkExternal("tessoku-book/B12");
 	}
 }

@@ -6,31 +6,32 @@ import testbase.TestBase;
 
 class ProblemBTest extends TestBase {
 
-	/** 誤差 */
-	private static final double TORELANCE = 0.0001d;
+	ProblemBTest() {
+		TOLERANCE = 0.0001d;
+	}
 
 	@Test
 	void case1() {
-		checkResultIsAbout("15 0", 90d, TORELANCE);
+		check("15 0", 90d);
 	}
 
 	@Test
 	void case2() {
-		checkResultIsAbout("3 17", 3.5d, TORELANCE);
+		check("3 17", 3.5d);
 	}
 
 	@Test
 	void case3() {
-		checkResultIsAbout("0 0", 0d, TORELANCE);
+		check("0 0", 0d);
 	}
 
 	@Test
 	void case4() {
-		checkResultIsAbout("6 0", 180d, TORELANCE);
+		check("6 0", 180d);
 	}
 
 	@Test
 	void case5() {
-		checkResultIsAbout("23 59", 5.5d, TORELANCE);
+		check("23 59", 5.5d);
 	}
 }

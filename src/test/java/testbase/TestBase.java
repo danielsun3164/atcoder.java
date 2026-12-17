@@ -24,7 +24,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Properties;
-import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -96,7 +95,9 @@ public abstract class TestBase {
 	/** 実行時間制限(ms) */
 	private static long TIME_LIMIT = 2_000;
 	/** doubleの有効桁数 */
-	private static int DOUBLE_DIGITS = 50;
+	private static final int DOUBLE_DIGITS = 50;
+	/** 小数の誤差 */
+	protected double TOLERANCE = Double.NaN;
 
 	static {
 		try {
@@ -215,18 +216,9 @@ public abstract class TestBase {
 	 *
 	 * @param expected 予定される結果
 	 */
-	protected void assertResultIs(double expected) {
-		assertEquals(expected, Double.parseDouble(out.toString()));
-	}
-
-	/**
-	 * テストケースを実行した結果をチェック
-	 *
-	 * @param expected  予定される結果
-	 * @param tolerance 誤差範囲
-	 */
-	protected void assertResultIsAbout(double expected, double tolerance) {
-		assertNumberIsAbout(expected, out.toString(), tolerance);
+	protected void assertResultIsAbout(double expected) {
+		checkTolerance();
+		assertNumberIsAbout(expected, out.toString());
 	}
 
 	/**
@@ -323,7 +315,11 @@ public abstract class TestBase {
 				expectedBaos.write(buffer, 0, length);
 			}
 			execute();
-			assertEquals(replaceLineSeparator(expectedBaos.toString()), replaceLineSeparator(out.toString()));
+			if (TOLERANCE > 0.0d) {
+				assertResultIsAbout(Double.parseDouble(expectedBaos.toString()));
+			} else {
+				assertEquals(replaceLineSeparator(expectedBaos.toString()), replaceLineSeparator(out.toString()));
+			}
 		} catch (IOException e) {
 			e.printStackTrace();
 			fail(e);
@@ -345,31 +341,11 @@ public abstract class TestBase {
 			}
 			in.bytes = inputBaos.toByteArray();
 			execute();
-			assertResultIs(expected);
-		} catch (IOException e) {
-			e.printStackTrace();
-			fail(e);
-		}
-	}
-
-	/**
-	 * テストを実施する
-	 *
-	 * @param inputIs    入力文字列を保存するInputStream
-	 * @param expectedIs 予想される実行結果を保存するInputStream
-	 * @param tolerance  誤差範囲
-	 */
-	protected void checkResultIsAbout(InputStream inputIs, InputStream expectedIs, double tolerance) {
-		try (ByteArrayOutputStream inputBaos = new ByteArrayOutputStream();
-				Scanner expectedScanner = new Scanner(expectedIs)) {
-			byte[] buffer = new byte[8192];
-			int length = 0;
-			while (-1 != (length = inputIs.read(buffer))) {
-				inputBaos.write(buffer, 0, length);
+			if (TOLERANCE > 0.0d) {
+				assertResultIsAbout(Double.parseDouble(expected));
+			} else {
+				assertResultIs(expected);
 			}
-			in.bytes = inputBaos.toByteArray();
-			execute();
-			assertResultIsAbout(expectedScanner.nextDouble(), tolerance);
 		} catch (IOException e) {
 			e.printStackTrace();
 			fail(e);
@@ -391,14 +367,14 @@ public abstract class TestBase {
 	/**
 	 * テストを実施する
 	 *
-	 * @param input     入力文字列
-	 * @param expected  予想される実行結果
-	 * @param tolerance 誤差範囲
+	 * @param input    入力文字列
+	 * @param expected 予想される実行結果
 	 */
-	protected void checkResultIsAbout(String input, double expected, double tolerance) {
+	protected void check(String input, double expected) {
+		checkTolerance();
 		in.input(input);
 		execute();
-		assertResultIsAbout(expected, tolerance);
+		assertResultIsAbout(expected);
 	}
 
 	/**
@@ -425,36 +401,24 @@ public abstract class TestBase {
 	}
 
 	/**
-	 * テストを実施する
+	 * テストケースを実行した結果をチェック
 	 *
-	 * @param input    入力文字列
-	 * @param expected 予想される実行結果
+	 * @param expected 予定した結果
+	 * @param number   実行結果の数字形式の文字列
 	 */
-	protected void check(String input, double expected) {
-		in.input(input);
-		execute();
-		assertResultIs(expected);
+	protected void assertNumberIsAbout(double expected, String number) {
+		assertNumberIsAbout(expected, Double.parseDouble(number));
 	}
 
 	/**
 	 * テストケースを実行した結果をチェック
 	 *
-	 * @param expected  予定した結果
-	 * @param number    実行結果の数字形式の文字列
-	 * @param tolerance 誤差範囲
+	 * @param expected 予定した結果
+	 * @param number   実行結果の数字
 	 */
-	protected void assertNumberIsAbout(double expected, String number, double tolerance) {
-		assertNumberIsAbout(expected, Double.parseDouble(number), tolerance);
-	}
-
-	/**
-	 * テストケースを実行した結果をチェック
-	 *
-	 * @param expected  予定した結果
-	 * @param number    実行結果の数字
-	 * @param tolerance 誤差範囲
-	 */
-	protected void assertNumberIsAbout(double expected, double number, double tolerance) {
+	protected void assertNumberIsAbout(double expected, double number) {
+		checkTolerance();
+		double tolerance = TOLERANCE;
 		// doubleの有効桁数が限られているため、値が大きすぎる場合、誤差範囲も合わせて大きくする
 		double max = Math.pow(2.0d, DOUBLE_DIGITS) * tolerance;
 		while (expected > max) {
@@ -475,24 +439,20 @@ public abstract class TestBase {
 	}
 
 	/**
+	 * 誤差が定義されているかをチェックする
+	 */
+	private void checkTolerance() {
+		assertTrue(TOLERANCE > 0.0d, "誤差が定義されていません。TOLERANCEの値を定義してください。");
+	}
+
+	/**
 	 * 外部のテストケースを読み込み、動的テストを作成する
 	 *
 	 * @param path 外部のテストケースのパス
 	 * @return 作成された動的テストの一覧
 	 */
 	protected Collection<DynamicTest> checkExternal(String path) {
-		return checkExternal(path, this::check, "");
-	}
-
-	/**
-	 * 外部のテストケースを読み込み、動的テストを作成する
-	 *
-	 * @param path      外部のテストケースのパス
-	 * @param tolerance 誤差範囲
-	 * @return 作成された動的テストの一覧
-	 */
-	protected Collection<DynamicTest> checkExternal(String path, double tolerance) {
-		return checkExternal(path, (inputIs, expectedIs) -> checkResultIsAbout(inputIs, expectedIs, tolerance), "");
+		return checkExternal(path, "");
 	}
 
 	/**
@@ -514,20 +474,7 @@ public abstract class TestBase {
 	 * @return 作成された動的テストの一覧
 	 */
 	protected Collection<DynamicTest> checkExternal(String path, String testcase) {
-		return checkExternal(path, this::check, testcase);
-	}
-
-	/**
-	 * 外部のテストケースを読み込み、動的テストを作成する
-	 *
-	 * @param path      外部のテストケースのパス
-	 * @param tolerance 誤差範囲
-	 * @param testcase  対象テストケース名（空の場合ではすべてのテストケース）
-	 * @return 作成された動的テストの一覧
-	 */
-	protected Collection<DynamicTest> checkExternal(String path, double tolerance, String testcase) {
-		return checkExternal(path, (inputIs, expectedIs) -> checkResultIsAbout(inputIs, expectedIs, tolerance),
-				testcase);
+		return checkExternal(path, (inputIs, expectedIs) -> check(inputIs, expectedIs), testcase);
 	}
 
 	/**

@@ -10,17 +10,18 @@ import testbase.TestBase;
 
 class ProblemFTest extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-3d;
+	ProblemFTest() {
+		TOLERANCE = 1E-3d;
+	}
 
 	@Test
 	void case1() {
-		checkResultIsAbout("2 2 0\n" + "", 1.5d, TOLERANCE);
+		check("2 2 0\n" + "", 1.5d);
 	}
 
 	@Test
 	void case2() {
-		checkResultIsAbout("2 2 1\n" + "1", 2.0d, TOLERANCE);
+		check("2 2 1\n" + "1", 2.0d);
 	}
 
 	@Test
@@ -30,11 +31,11 @@ class ProblemFTest extends TestBase {
 
 	@Test
 	void case4() {
-		checkResultIsAbout("100000 2 2\n" + "2997 92458", 201932.2222d, TOLERANCE);
+		check("100000 2 2\n" + "2997 92458", 201932.2222d);
 	}
 
 	@TestFactory
 	Collection<DynamicTest> external() {
-		return checkExternal("ABC189/F", TOLERANCE);
+		return checkExternal("ABC189/F");
 	}
 }

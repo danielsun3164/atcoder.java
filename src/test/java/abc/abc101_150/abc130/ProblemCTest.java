@@ -17,8 +17,9 @@ import testbase.TestBase;
 
 class ProblemCTest extends TestBase {
 
-	/** 誤差 */
-	private static final double TOLERANCE = 1E-9d;
+	ProblemCTest() {
+		TOLERANCE = 1E-9d;
+	}
 
 	@Test
 	void case1() {
@@ -38,7 +39,7 @@ class ProblemCTest extends TestBase {
 		String[] numbers = lines[0].split("\\s+");
 		assertEquals(2, numbers.length);
 		try (InputStream is = new ByteArrayInputStream(out.toByteArray()); Scanner scanner = new Scanner(is)) {
-			assertNumberIsAbout(d, scanner.nextDouble(), TOLERANCE);
+			assertNumberIsAbout(d, scanner.nextDouble());
 			assertEquals(n, scanner.nextInt());
 		} catch (IOException e) {
 			e.printStackTrace();
