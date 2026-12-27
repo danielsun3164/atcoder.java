@@ -130,6 +130,13 @@ abc.abc201_250.abc249.ProblemETest=3000
 abc.abc201_250.abc249.ProblemE別回答Test=3000
 abc.abc201_250.abc249.ProblemExTest=3500
 abc.abc201_250.abc249.ProblemEx別回答Test=3500
+abc.abc201_250.abc250.ProblemETest=4000
+abc.abc201_250.abc250.ProblemE別回答1Test=4000
+abc.abc201_250.abc250.ProblemE別回答2Test=4000
+abc.abc201_250.abc250.ProblemE別回答3Test=4000
+abc.abc201_250.abc250.ProblemE別回答4Test=4000
+abc.abc201_250.abc250.ProblemExTest=7000
+abc.abc201_250.abc250.ProblemEx別回答Test=7000
 
 other.atc001.ProblemBTest=5000
 other.atc001.ProblemCTest=5000
